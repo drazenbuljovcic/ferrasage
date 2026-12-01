@@ -9,6 +9,11 @@ import FounderPage from "../pages/FounderPage";
 */
 export const routes = [
   { path: "/", element: <HomePage /> },
+  // Search-only locales: same page, localized <head> generated at build
+  // (seo/locales, seo/localeHeadPlugin.js). Not linked from the UI.
+  { path: "/de", element: <HomePage /> },
+  { path: "/sv", element: <HomePage /> },
+  { path: "/ja", element: <HomePage /> },
   { path: "/daliborbuljovcic", element: <FounderPage /> },
   {
     path: "/founder",

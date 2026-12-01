@@ -1,6 +1,19 @@
 {
   "redirects": [
-    { "source": "/founder", "destination": "/daliborbuljovcic", "permanent": true }
+    {
+      "source": "/founder",
+      "destination": "/daliborbuljovcic",
+      "permanent": true
+    }
   ],
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+  "rewrites": [
+    {
+      "source": "/:locale(de|sv|ja)",
+      "destination": "/:locale/index.html"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
 }

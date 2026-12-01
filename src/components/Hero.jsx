@@ -146,7 +146,7 @@ export const Hero = forwardRef(({ variant }, ref) => {
       padding="none"
       aria-label="Ferrasage"
       data-id="hero"
-      className="relative -mt-12 flex min-h-screen min-h-[100svh] items-center justify-center overflow-hidden px-4 md:px-6"
+      className="relative -mt-12 flex min-h-[min(100vh,1100px)] min-h-[min(100svh,1100px)] items-center justify-center overflow-hidden px-4 md:px-6"
     >
       {/* Bottom glow, inspired by the Core Expertise cards */}
       <div
