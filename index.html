@@ -25,8 +25,39 @@
     <meta
       data-react-helmet="true"
       name="description"
-      content="We are engineers by practice and professionals by principle — hands‑on, accountable, and committed to deliver. When challenges arise, we engage directly, with respect for the technology, the craft, and the people behind it."
+      content="Ferrasage engineers power electronics and magnetics. Flagship: a 3.6 kW planar transformer with external leakage inductance for 48–800 V SiC DAB converters."
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "@id": "https://ferrasage.com/#organization",
+        "name": "Ferrasage",
+        "url": "https://ferrasage.com/",
+        "logo": "https://ferrasage.com/logo.png",
+        "description": "Engineering company for power electronics, magnetic component design and electrification architecture.",
+        "makesOffer": {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Product",
+            "@id": "https://ferrasage.com/#planar-transformer",
+            "name": "Planar Transformer with External Leakage Inductance",
+            "category": "Planar transformer",
+            "image": "https://ferrasage.com/trafo.png",
+            "brand": { "@type": "Brand", "name": "Ferrasage" },
+            "description": "Bobbinless planar transformer with external leakage inductance for dual active bridge (DAB) DC/DC converters. 3.6 kW, 48 V to 800 V, 100 kHz SiC operation, gapped N95 ER/PLT core, 6 mm / 3 oz PCB windings.",
+            "additionalProperty": [
+              { "@type": "PropertyValue", "name": "Rated power", "value": "3.6 kW" },
+              { "@type": "PropertyValue", "name": "Voltage", "value": "48 V to 800 V" },
+              { "@type": "PropertyValue", "name": "Switching frequency", "value": "100 kHz" },
+              { "@type": "PropertyValue", "name": "Topology", "value": "Dual active bridge (DAB), triple phase shift" },
+              { "@type": "PropertyValue", "name": "Core", "value": "Gapped N95 ER/PLT" },
+              { "@type": "PropertyValue", "name": "Windings", "value": "6 mm / 3 oz PCB" }
+            ]
+          }
+        }
+      }
+    </script>
     <meta name="theme-color" content="#98a869" />
 
     <meta property="og:type" content="website" />

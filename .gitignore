@@ -23,3 +23,9 @@ dist-ssr
 *.sln
 *.sw?
 .vercel
+
+# credentials
+service_account*.json
+client_secret*.json
+ferrasage-*.json
+.local/
