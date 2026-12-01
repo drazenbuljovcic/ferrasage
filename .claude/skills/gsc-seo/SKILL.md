@@ -22,20 +22,20 @@ Tools are exposed as `mcp__gscServer__<tool>`. If they are not in the tool list,
 2. `list_properties` — confirm `sc-domain:ferrasage.com` appears. Then stop using it.
 3. Branch on result:
 
-| Symptom | Meaning | Action |
-|---|---|---|
-| Tools missing / server not connected | MCP not loaded | Tell user to restart Claude Code; check `claude mcp list` for `gscServer` |
-| Credentials file not found | `~/Documents/client_secrets.json` missing | Point user to the OAuth setup steps; stop |
-| Browser login required / auth error | No token yet or expired | Call `reauthenticate`, ask the user to complete the browser sign-in, then retry preflight |
-| Property not in list | Signed into wrong Google account | `reauthenticate` with the account that owns ferrasage.com in Search Console |
-| 403 / permission denied on query | Account lacks access to the property | Same as above; do not retry in a loop |
-| 429 / quota | Rate limited | Wait, reduce row limits, retry once; then report |
+| Symptom                              | Meaning                                   | Action                                                                                    |
+| ------------------------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Tools missing / server not connected | MCP not loaded                            | Tell user to restart Claude Code; check `claude mcp list` for `gscServer`                 |
+| Credentials file not found           | `~/Documents/client_secrets.json` missing | Point user to the OAuth setup steps; stop                                                 |
+| Browser login required / auth error  | No token yet or expired                   | Call `reauthenticate`, ask the user to complete the browser sign-in, then retry preflight |
+| Property not in list                 | Signed into wrong Google account          | `reauthenticate` with the account that owns ferrasage.com in Search Console               |
+| 403 / permission denied on query     | Account lacks access to the property      | Same as above; do not retry in a loop                                                     |
+| 429 / quota                          | Rate limited                              | Wait, reduce row limits, retry once; then report                                          |
 
 Retry any failing call **at most once**. If it fails twice, report the exact error and stop.
 
 ## Data hygiene
 
-- **Freshness lag:** Search Console data trails ~2–3 days. End every date range at *today − 3 days*. Never include today or yesterday; partial days look like traffic drops.
+- **Freshness lag:** Search Console data trails ~2–3 days. End every date range at _today − 3 days_. Never include today or yesterday; partial days look like traffic drops.
 - **Comparisons:** compare equal-length windows, ideally aligned by weekday (e.g. last 28 days vs. the 28 days before). Use `compare_search_periods`.
 - **Small numbers:** this is a small B2B site. Treat position/CTR for queries with <10 impressions as noise; say so rather than ranking on them.
 - **Row limits:** start with ≤25 rows. Paginate with `get_advanced_search_analytics` only if the user needs more.
@@ -46,6 +46,7 @@ Retry any failing call **at most once**. If it fails twice, report the exact err
 ## Workflows
 
 **Health check (default if user says "how's SEO")**
+
 1. `get_performance_overview` for the last 28 days (lagged).
 2. `compare_search_periods` vs. the prior 28 days.
 3. `get_search_analytics` top queries and top pages.
@@ -53,6 +54,7 @@ Retry any failing call **at most once**. If it fails twice, report the exact err
 5. Summarize: 3–5 findings, each with the number that supports it and one concrete next action.
 
 **Indexing audit**
+
 1. Build the URL list from the site itself (`src/`, `public/sitemap*.xml`, `index.html`), not from memory.
 2. `batch_url_inspection` in groups of ≤10 (or `check_indexing_issues`).
 3. Report only non-indexed or warned URLs with Google's stated reason (e.g. "Crawled – currently not indexed", canonical mismatch). Cross-check suspicious cases against the repo (`vercel.json` redirects, canonical tags, robots).
@@ -66,6 +68,7 @@ Compare the 14 days after deploy vs. the 14 days before (excluding the 3-day lag
 
 **Planar transformer tracking** (trigger: "check planar ranking", "how is planar transformer doing")
 Goal: track whether ferrasage.com ranks for "planar transformer" (flagship product, `src/components/Product.jsx`).
+
 1. `get_advanced_search_analytics`, last 28 days (lagged), dimensions `query,page`, filter `query contains "planar"`; repeat with `"transformer"`.
 2. If rows exist, `compare_search_periods` last 28 vs. prior 28 days for those queries.
 3. `batch_url_inspection` on `https://ferrasage.com/` only if the previous report flagged an indexing issue (quota).
@@ -92,3 +95,14 @@ Goal: track whether ferrasage.com ranks for "planar transformer" (flagship produ
 ## Failure honesty
 
 If data is missing, empty, or contradictory, say exactly what you got and what you could not determine. An incomplete true report beats a complete invented one.
+
+## Sources
+
+- Standex planar transformers
+- Himag / magnetics overview (New Electronics)
+- Fraunhofer ISIT planar transformers
+- TI reference design TIDUES0E
+- IEEE Access: integrated leakage in DAB transformers
+- Ahrefs: meta descriptions
+- Shopify: writing meta descriptions
+- Search Engine Journal: optimizing meta descriptions
