@@ -78,7 +78,8 @@ Goal: track whether ferrasage.com ranks for "planar transformer" (flagship produ
 ## Site SEO facts (verified 2026-12-01)
 
 - **Domain redirect:** `ferrasage.com` returns 307 → `www.ferrasage.com`, while canonical, `og:url` and sitemap use the apex. Until the Vercel primary domain is switched to the apex, expect "Alternate page with proper canonical tag" for www URLs. Re-check with `curl -sIL https://ferrasage.com/`.
-- **Search-only copy lives in `index.html`:** the meta description and the Organization → Offer → Product JSON-LD (`#planar-transformer`). Keep specs in sync with `src/data/founder.js`. Validate JSON with `python3 -c` and the [Rich Results Test](https://search.google.com/test/rich-results).
+- **Search-only copy lives in `index.html`:** the meta description and the Organization JSON-LD (`description` with flagship specs + `knowsAbout`). Keep specs in sync with `src/data/founder.js`.
+- **No `Product` type in JSON-LD** until there is a real public price or genuine reviews: Google's Product snippets check requires `offers`, `review` or `aggregateRating` and flags it invalid otherwise (seen 2026-12-01, removed). Never invent a price or rating. Validate JSON with `python3 -c` and the [Rich Results Test](https://search.google.com/test/rich-results).
 - **Never add hidden text** (CSS-hidden, off-screen, same-color) for Google. It violates Google's spam policy. Search-only text goes in meta or JSON-LD only.
 - **Copy research and sources:** `Data_and_Marketing/seo-reports/2026-12-01-planar-transformer-sources.md`.
 - **Sitemap submit** (`manage_sitemaps` submit) is blocked by the auto-mode classifier unless the user allows it. Otherwise ask the user to resubmit in the GSC UI.
@@ -106,3 +107,7 @@ If data is missing, empty, or contradictory, say exactly what you got and what y
 - Ahrefs: meta descriptions
 - Shopify: writing meta descriptions
 - Search Engine Journal: optimizing meta descriptions
+
+---
+
+https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Aferrasage.com&query=*planar
