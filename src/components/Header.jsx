@@ -1,7 +1,10 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { useSmoothScroll } from "../hooks";
 
 const FOUNDER_PATH = "/daliborbuljovcic";
+// Paths that render the home page: the logo scrolls to top there instead of reloading.
+const HOME_PATHS = ["/", "/de", "/sv", "/ja"];
 
 // Scroll targets on the home page (section ids).
 const SCROLL_ITEMS = [
@@ -19,6 +22,14 @@ export function Header({ onNavigate, showScrollItems = true }) {
   const { pathname } = useLocation();
   const founderActive = pathname === FOUNDER_PATH;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { scrollToTop } = useSmoothScroll();
+
+  const handleLogoClick = (e) => {
+    if (!HOME_PATHS.includes(pathname)) return;
+    e.preventDefault();
+    scrollToTop();
+    closeMobileMenu();
+  };
 
   const toggleMobileMenu = () => {
     setMobileMenuOpen(!mobileMenuOpen);
@@ -68,7 +79,7 @@ export function Header({ onNavigate, showScrollItems = true }) {
       <nav className="fixed top-0 left-0 right-0 bg-slate-900/95 backdrop-blur-md border-b border-slate-800 z-50">
         <div className="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center">
           <div className="text-2xl font-bold text-white">
-            <a className="pointer" href="/">
+            <a className="cursor-pointer" href="/" onClick={handleLogoClick}>
               <img src="logo-dark.svg" className="w-12 h-12 inline" />
               <h1
                 tabIndex={0}
